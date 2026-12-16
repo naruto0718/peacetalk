@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🕊️ 흥부쌤의 마음 평화소 (감·격·해 대화 도우미)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 제목·배지·버튼용 둥근 한글 폰트: 학교안심 둥근미소 + Jua fallback */
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-display: 'HakgyoansimDunggeunmiso', 'Jua', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #FFFBEB;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 228, 230, 0.75) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(224, 242, 254, 0.85) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(236, 253, 245, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 16% 86%, rgba(254, 243, 199, 0.75) 0%, transparent 38%);
+      background-attachment: fixed;
+      color: #334155;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .peace-gradient-text {
+      background: linear-gradient(135deg, #F43F5E 0%, #F59E0B 48%, #0EA5E9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95));
+    }
+
+    /* 입체감 있는 토이/클레이 버튼 */
+    .btn-clay {
+      transition: transform 0.11s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      user-select: none;
+    }
+    .btn-clay:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* 풍선 호흡 애니메이션 */
+    .balloon-orb {
+      transition: transform 4.5s ease-in-out, box-shadow 4.5s ease-in-out;
+    }
+
+    /* 도장 쾅 애니메이션 */
+    @keyframes stampDrop {
+      0% { transform: scale(2.5) rotate(-20deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-9deg); opacity: 1; }
+    }
+    .animate-stamp {
+      animation: stampDrop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 부드러운 카드 등장 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 축하 꽃가루 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 인쇄용 스타일 */
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      #peace-certificate-card {
+        box-shadow: none !important;
+        border: 3px solid #94A3B8 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 상단 고정 헤더 ==================== -->
+  <header class="no-print sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-md border-b-2 border-rose-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 로고 & 타이틀 -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="confirmNewStart()">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#FFF1F2] via-[#E0F2FE] to-[#ECFDF5] border-2 border-white shadow-md flex items-center justify-center text-2xl shrink-0">
+          🕊️
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 text-white font-display text-xs sm:text-sm shadow-sm">흥부쌤의</span>
+            <h1 class="font-display font-bold text-lg sm:text-2xl peace-gradient-text leading-tight">마음 평화소 (감·격·해 대화 도우미)</h1>
+          </div>
+          <p class="hidden sm:block text-[11px] font-bold text-slate-400 mt-0.5">
+            1단계에서 마음이 풀리면 바로 마무리해도 괜찮아요! 필요한 단계까지 천천히 대화해요 ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측 유틸리티 버튼: 10초 풍선 호흡, 선생님 기록장, 음소거 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="openBreathingModal()"
+          class="btn-clay px-3 sm:px-3.5 py-2 rounded-full bg-[#E0F2FE] hover:bg-sky-200 border-2 border-white text-sky-900 font-display text-xs sm:text-sm shadow-sm flex items-center gap-1">
+          <span>🫧</span>
+          <span>10초 풍선 호흡</span>
+        </button>
+
+        <button type="button" onclick="openTeacherLogModal()"
+          class="btn-clay px-3 sm:px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 border-2 border-white text-amber-900 font-display text-xs sm:text-sm shadow-sm flex items-center gap-1">
+          <span>📋</span>
+          <span class="hidden sm:inline">선생님 기록장</span>
+          <span class="sm:hidden">기록장</span>
+          <span id="log-count-badge" class="px-2 py-0.5 rounded-full bg-white text-xs font-sans font-black text-amber-700">0</span>
+        </button>
+
+        <button id="mute-toggle-btn" type="button" onclick="toggleMute()" title="효과음 켜기/끄기"
+          class="btn-clay w-10 h-10 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 flex items-center justify-center text-lg shadow-sm">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- 3단계 유연한 진행 스텝 바 -->
+    <nav class="bg-gradient-to-r from-[#FFF1F2]/90 via-[#FFFBEB]/90 to-[#ECFDF5]/90 border-t border-rose-100/70">
+      <div id="step-progress-bar" class="max-w-6xl mx-auto px-3 sm:px-6 py-2">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== 메인 스테이지 ==================== -->
+  <main id="main-stage" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- 현재 단계 화면이 여기에 렌더링됩니다 -->
+  </main>
+
+  <!-- ==================== 플로팅 10초 풍선 호흡 도우미 (모바일/태블릿 하단 우측) ==================== -->
+  <button type="button" onclick="openBreathingModal()"
+    class="no-print fixed bottom-5 right-5 z-30 btn-clay px-4 py-3 rounded-full bg-gradient-to-r from-sky-400 to-teal-400 text-white font-display text-sm sm:text-base shadow-xl border-2 border-white flex items-center gap-1.5">
+    <span class="text-lg">🫧</span>
+    <span>마음 진정 호흡</span>
+  </button>
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[92vw]"></div>
+
+  <!-- ==================== 모달 1: 🫧 10초 풍선 호흡 진정기 ==================== -->
+  <div id="breathing-modal" onclick="if(event.target===this) closeBreathingModal()"
+    class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-[#E0F2FE] via-white to-[#ECFDF5] rounded-[2.4rem] shadow-2xl max-w-md w-full p-6 sm:p-8 border-4 border-white text-center space-y-6 animate-pop">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-white text-sky-700 font-display text-xs sm:text-sm shadow-sm">🫧 언제든 마음 진정하기</span>
+        <button type="button" onclick="closeBreathingModal()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-50 font-bold text-slate-600 shadow-sm">✕</button>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">10초 풍선 호흡</h2>
+        <p class="text-xs sm:text-sm text-slate-500">화가 나거나 울음이 날 때 풍선을 보며 천천히 숨을 쉬어 보아요</p>
+      </div>
+
+      <!-- 풍선 애니메이션 영역 -->
+      <div class="py-4 flex items-center justify-center">
+        <div id="balloon-visual"
+          class="balloon-orb w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-sky-300 via-teal-300 to-emerald-300 border-4 border-white shadow-[0_0_35px_rgba(56,189,248,0.45)] flex flex-col items-center justify-center text-white font-display">
+          <span class="text-4xl sm:text-5xl leading-none">🫧</span>
+          <span id="balloon-timer-text" class="text-xl sm:text-2xl font-bold mt-1">10초</span>
+        </div>
+      </div>
+
+      <div id="balloon-guide-msg" class="min-h-[44px] flex items-center justify-center font-display text-lg sm:text-xl text-teal-800 break-keep">
+        시작 버튼을 누르고 코로 숨을 들이마셔 보세요!
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="balloon-start-btn" type="button" onclick="toggleBalloonBreathing()"
+          class="btn-clay flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-emerald-400 text-white font-display text-lg shadow-md border-2 border-white">
+          🫧 호흡 시작하기
+        </button>
+        <button type="button" onclick="closeBreathingModal()"
+          class="btn-clay px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-display text-base border border-slate-200">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 📋 선생님 기록장 (Teacher Log) ==================== -->
+  <div id="teacher-log-modal" onclick="if(event.target===this) closeTeacherLogModal()"
+    class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#FFFDF9] rounded-[2.2rem] shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden border-4 border-amber-200">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#FFFBEB] via-[#FFF1F2] to-[#E0F2FE] border-b border-amber-200 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">📋 선생님 기록장 (우리 반 마음 평화 기록)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">1단계·2단계·3단계 중 아이들이 마음을 푼 지점의 기록이 모두 저장됩니다.</p>
+        </div>
+        <button type="button" onclick="closeTeacherLogModal()" class="w-10 h-10 rounded-full bg-white hover:bg-rose-50 text-slate-600 font-bold text-xl shadow-sm">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- 검색 및 단계 필터 -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${[
+              { id: 'ALL', label: '전체 보기' },
+              { id: '1', label: '🌿 1단계 완료' },
+              { id: '2', label: '💛 2단계 완료' },
+              { id: '3', label: '🏆 3단계 완료' }
+            ].map(f => `
+              <button type="button" onclick="setLogStageFilter('${f.id}')"
+                id="log-filter-btn-${f.id}"
+                class="btn-clay px-3 py-1.5 rounded-full font-display text-xs sm:text-sm border transition">
+                ${f.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+            <input id="log-search-input" type="text" oninput="renderTeacherLogs()"
+              placeholder="🔍 친구 이름 검색..."
+              class="flex-1 sm:w-48 px-3.5 py-2 rounded-2xl bg-white border-2 border-amber-100 focus:border-amber-400 outline-none text-xs sm:text-sm" />
+            <button type="button" onclick="requestClearTeacherLogs()"
+              class="btn-clay px-3.5 py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display text-xs sm:text-sm shrink-0">
+              🧹 전체 비우기
+            </button>
+          </div>
+        </div>
+
+        <!-- 기록 카드 목록 -->
+        <div id="teacher-logs-container" class="space-y-3">
+          <!-- 동적 렌더링 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 3: 커스텀 확인 모달 (confirm/alert 대체) ==================== -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center border-4 border-rose-100 space-y-4">
+      <div class="text-4xl">🕊️</div>
+      <h3 id="confirm-title" class="font-display font-bold text-xl text-slate-800">확인해 주세요</h3>
+      <p id="confirm-desc" class="text-sm text-slate-500 leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-1">
+        <button type="button" onclick="resolveConfirm(false)" class="btn-clay flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700">취소</button>
+        <button type="button" onclick="resolveConfirm(true)" class="btn-clay flex-1 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 font-bold text-sm text-white shadow-md">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 한국어 조사 자동 처리 헬퍼
+       ========================================================================= */
+    function hasJongseong(word) {
+      if (!word || typeof word !== 'string') return false;
+      const trimmed = word.trim();
+      if (!trimmed) return false;
+      const code = trimmed.charCodeAt(trimmed.length - 1);
+      if (code >= 0xAC00 && code <= 0xD7A3) {
+        return (code - 0xAC00) % 28 !== 0;
+      }
+      return false;
+    }
+
+    function josa(word, pair) {
+      const target = (word && word.trim()) ? word.trim() : '친구';
+      const [withB, withoutB] = pair.split('/');
+      return target + (hasJongseong(target) ? withB : withoutB);
+    }
+
+    /* =========================================================================
+       2. 풍부한 초등 맞춤형 데이터 라이브러리 (아바타, 24+ 감정, 20+ 격려, 20+ 해결)
+       ========================================================================= */
+    const AVATARS = [
+      { id: 'dog',     icon: '🐶', name: '강아지' },
+      { id: 'cat',     icon: '🐱', name: '고양이' },
+      { id: 'rabbit',  icon: '🐰', name: '토끼' },
+      { id: 'bear',    icon: '🐻', name: '곰돌이' },
+      { id: 'fox',     icon: '🦊', name: '여우' },
+      { id: 'panda',   icon: '🐼', name: '판다' },
+      { id: 'penguin', icon: '🐧', name: '펭귄' },
+      { id: 'tiger',   icon: '🐯', name: '호랑이' }
+    ];
+
+    const HEART_THERMOMETER = [
+      { level: 1, label: '1단계 · 쌀쌀 (조금 서운함)', bg: 'bg-sky-400', text: 'text-sky-700' },
+      { level: 2, label: '2단계 · 미지근 (약간 답답함)', bg: 'bg-emerald-400', text: 'text-emerald-700' },
+      { level: 3, label: '3단계 · 따뜻 (꽤 속상함)', bg: 'bg-amber-400', text: 'text-amber-700' },
+      { level: 4, label: '4단계 · 뜨끈 (많이 화남)', bg: 'bg-orange-500', text: 'text-orange-700' },
+      { level: 5, label: '5단계 · 펄펄 (너무 화나고 힘듦)', bg: 'bg-rose-500', text: 'text-rose-700' }
+    ];
+
+    /* 1단계: 24종 분류별 감정 라이브러리 */
+    const EMOTION_CATEGORIES = [
+      {
+        id: 'sadness',
+        title: '💧 속상·슬픔 마음',
+        badgeBg: 'bg-sky-100 text-sky-800',
+        activeCard: 'bg-gradient-to-br from-sky-400 to-blue-500 text-white border-white',
+        items: [
+          { id: 'e_sad', icon: '😢', label: '속상해요' },
+          { id: 'e_hurt', icon: '🥺', label: '서운해요' },
+          { id: 'e_cry', icon: '😭', label: '슬퍼요' },
+          { id: 'e_lonely', icon: '🍂', label: '외로워요' },
+          { id: 'e_disappointed', icon: '😞', label: '실망했어요' },
+          { id: 'e_unfair', icon: '😣', label: '억울해요' }
+        ]
+      },
+      {
+        id: 'anger',
+        title: '🔥 화남·짜증 마음',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        activeCard: 'bg-gradient-to-br from-rose-400 to-red-500 text-white border-white',
+        items: [
+          { id: 'e_angry', icon: '😠', label: '화가 나요' },
+          { id: 'e_annoyed', icon: '😤', label: '짜증 나요' },
+          { id: 'e_frustrated', icon: '😮‍💨', label: '답답해요' },
+          { id: 'e_resentful', icon: '💢', label: '분해요' },
+          { id: 'e_mean', icon: '😒', label: '얄미워요' },
+          { id: 'e_hard', icon: '🔥', label: '참기 힘들어요' }
+        ]
+      },
+      {
+        id: 'anxiety',
+        title: '⚡ 불안·당황 마음',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        activeCard: 'bg-gradient-to-br from-amber-400 to-orange-500 text-white border-white',
+        items: [
+          { id: 'e_scared', icon: '😨', label: '무서워요' },
+          { id: 'e_shocked', icon: '😱', label: '깜짝 놀랐어요' },
+          { id: 'e_worried', icon: '😟', label: '걱정돼요' },
+          { id: 'e_flustered', icon: '😳', label: '당황스러워요' },
+          { id: 'e_nervous', icon: '😰', label: '긴장돼요' },
+          { id: 'e_shy', icon: '🙈', label: '부끄러워요' }
+        ]
+      },
+      {
+        id: 'mixed',
+        title: '🌿 미안·복합 마음',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        activeCard: 'bg-gradient-to-br from-emerald-400 to-teal-500 text-white border-white',
+        items: [
+          { id: 'e_sorry', icon: '🙏', label: '미안해요' },
+          { id: 'e_regret', icon: '😔', label: '후회돼요' },
+          { id: 'e_envious', icon: '💚', label: '부러워요' },
+          { id: 'e_awkward', icon: '😶', label: '어색해요' },
+          { id: 'e_confused', icon: '🌀', label: '혼란스러워요' },
+          { id: 'e_understood', icon: '🤗', label: '이해받고 싶어요' }
+        ]
+      }
+    ];
+
+    /* 2단계: 20종 분류별 격려의 말 라이브러리 */
+    const ENCOURAGEMENT_CATEGORIES = [
+      {
+        id: 'empathy',
+        title: '💛 공감·이해의 말',
+        chipBg: 'bg-amber-50 border-amber-200 hover:bg-amber-100',
+        activeCls: 'bg-gradient-to-r from-amber-400 to-orange-400 text-white border-white shadow-md',
+        phrases: [
+          '네가 그렇게 속상했을 줄 몰랐어, 많이 힘들었겠다.',
+          '그 상황이면 나라도 충분히 화가 났을 것 같아.',
+          '네 마음을 솔직하게 이야기해 줘서 정말 고마워.',
+          '내가 네 입장을 미처 깊게 생각하지 못했어.',
+          '네가 얼마나 중요하게 생각했는지 이제 알겠어.'
+        ]
+      },
+      {
+        id: 'apology',
+        title: '🙏 사과·진심의 말',
+        chipBg: 'bg-rose-50 border-rose-200 hover:bg-rose-100',
+        activeCls: 'bg-gradient-to-r from-rose-400 to-pink-500 text-white border-white shadow-md',
+        phrases: [
+          '일부러 그런 건 아니었지만 상처 줘서 미안해.',
+          '다음부터는 말하기 전에 한 번 더 생각할게.',
+          '네 기분을 상하게 해서 정말 미안해.',
+          '내가 너무 성급하게 행동했던 것 같아.',
+          '앞으로는 네 마음도 꼭 먼저 물어볼게.'
+        ]
+      },
+      {
+        id: 'cheer',
+        title: '🌟 응원·믿음의 말',
+        chipBg: 'bg-sky-50 border-sky-200 hover:bg-sky-100',
+        activeCls: 'bg-gradient-to-r from-sky-400 to-blue-500 text-white border-white shadow-md',
+        phrases: [
+          '우리는 언제든 다시 사이좋게 지낼 수 있어!',
+          '용기 내서 말해 줘서 정말 멋지다고 생각해.',
+          '너는 나에게 소중한 친구야.',
+          '누구나 실수할 수 있지, 괜찮아!',
+          '네가 노력하는 모습을 내가 잘 알고 있어.'
+        ]
+      },
+      {
+        id: 'warmth',
+        title: '🕊️ 다정·화해의 말',
+        chipBg: 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100',
+        activeCls: 'bg-gradient-to-r from-emerald-400 to-teal-500 text-white border-white shadow-md',
+        phrases: [
+          '우리 이제 마음 풀고 다시 웃으면서 지내자.',
+          '오늘 일은 풀고 즐겁게 놀자!',
+          '앞으로 더 서로를 아껴주는 친구가 되고 싶어.',
+          '손잡고 기분 좋게 다음 시간 시작하자!',
+          '네가 웃으니까 나도 마음이 따뜻해져.'
+        ]
+      }
+    ];
+
+    /* 3단계: 20종 분류별 해결 방법 라이브러리 */
+    const SOLUTION_CATEGORIES = [
+      {
+        id: 'talk',
+        title: '🗣️ 대화·소통 약속',
+        badgeBg: 'bg-sky-100 text-sky-800',
+        activeCls: 'bg-gradient-to-r from-sky-400 to-blue-500 text-white border-white shadow-md',
+        items: [
+          '기분이 나쁠 땐 소리 지르지 않고 말로 차분히 표현하기',
+          '친구가 말할 때 중간에 끊지 않고 끝까지 들어주기',
+          '오해가 생기면 혼자 추측하지 말고 바로 물어보기',
+          '장난이라도 친구가 싫어하면 즉시 멈추기',
+          '기분 나쁜 일이 있으면 그날 바로 대화로 풀기'
+        ]
+      },
+      {
+        id: 'play',
+        title: '🎲 놀이·규칙 약속',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        activeCls: 'bg-gradient-to-r from-amber-400 to-orange-400 text-white border-white shadow-md',
+        items: [
+          '가위바위보나 제비뽑기로 공정하게 순서 정하기',
+          '함께 정한 놀이 규칙을 끝까지 책임감 있게 지키기',
+          '번갈아 가며 양보하고 사이좋게 나누어 쓰기',
+          '승부에 너무 집착하지 않고 즐겁게 참여하기',
+          '새로운 친구도 소외되지 않게 함께 어울리기'
+        ]
+      },
+      {
+        id: 'respect',
+        title: '💖 배려·존중 약속',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        activeCls: 'bg-gradient-to-r from-rose-400 to-pink-500 text-white border-white shadow-md',
+        items: [
+          '화가 많이 날 땐 10초 풍선 호흡하며 잠깐 멈추기',
+          '나와 다른 생각이나 취향도 있는 그대로 인정해 주기',
+          '실수했을 땐 변명하지 않고 먼저 진심으로 사과하기',
+          '친구에게 상처 주는 별명이나 놀리는 말 하지 않기',
+          '친구의 물건이나 자리를 소중히 다루기'
+        ]
+      },
+      {
+        id: 'together',
+        title: '🤝 함께 실천하기',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        activeCls: 'bg-gradient-to-r from-emerald-400 to-teal-500 text-white border-white shadow-md',
+        items: [
+          '서로 하이파이브하고 웃으며 기분 좋게 인사하기',
+          '오늘 쉬는 시간에 함께 즐거운 놀이 하나 하기',
+          '어려움이 생기면 선생님께 함께 찾아가 도움 요청하기',
+          '하루에 한 번 서로에게 칭찬 한마디씩 해 주기',
+          '도움이 필요할 때 먼저 손 내밀어 도와주기'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. Web Audio API 부드러운 효과음 엔진
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        } catch (e) {}
+      },
+      click() { this.tone(520, 0.07, 'triangle', 0.11); },
+      pop() {
+        this.tone(440, 0.09, 'sine', 0.15, 0);
+        this.tone(660, 0.13, 'sine', 0.15, 0.055);
+      },
+      breatheIn() {
+        this.tone(261.63, 2.0, 'sine', 0.08, 0);
+        this.tone(329.63, 2.0, 'sine', 0.07, 0.35);
+      },
+      breatheOut() {
+        this.tone(329.63, 2.0, 'sine', 0.07, 0);
+        this.tone(220.00, 2.2, 'sine', 0.08, 0.35);
+      },
+      stamp() {
+        this.tone(180, 0.13, 'triangle', 0.22, 0);
+        this.tone(360, 0.16, 'sine', 0.16, 0.05);
+      },
+      celebrate() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+          this.tone(n, 0.24, 'triangle', 0.18, i * 0.1);
+        });
+      }
+    };
+
+    /* =========================================================================
+       4. 상태 관리 & 선생님 기록장(localStorage)
+       ========================================================================= */
+    const LOG_STORAGE_KEY = 'heungbu_peace_studio_flexible_v1';
+
+    function createInitialState() {
+      return {
+        view: 'stage', // 'stage' (1~3단계) | 'certificate' (완료 인증서)
+        currentStage: 1, // 1: 감정 | 2: 격려 | 3: 해결
+        completedAtStage: null, // 1 | 2 | 3
+        savedTimestamp: '',
+        mobileFriendTab: 'f1', // 좁은 모바일 화면에서 친구 1 / 친구 2 탭 전환
+
+        f1: {
+          name: '',
+          avatar: 'dog',
+          emotions: [],       // 감정 라벨 문자열 배열 (최대 3개)
+          customEmotionInput: '',
+          temp: 3,
+          reason: '',
+          encouragements: [], // 친구 2에게 건네는 격려 문구 배열
+          customEncInput: '',
+          spokeEncouragement: false,
+          stamped: false
+        },
+        f2: {
+          name: '',
+          avatar: 'rabbit',
+          emotions: [],
+          customEmotionInput: '',
+          temp: 3,
+          reason: '',
+          encouragements: [], // 친구 1에게 건네는 격려 문구 배열
+          customEncInput: '',
+          spokeEncouragement: false,
+          stamped: false
+        },
+
+        solutions: [],        // 3단계에서 함께 고른 해결 방법 배열 (최대 4개)
+        customSolutionInput: '',
+
+        // 풍선 호흡 타이머 상태
+        breathing: {
+          running: false,
+          seconds: 10,
+          timerId: null
+        },
+
+        // 기록장 필터
+        logFilterStage: 'ALL'
+      };
+    }
+
+    let state = createInitialState();
+    let teacherLogs = [];
+    let confirmCallback = null;
+    let activeRecognition = null;
+
+    function loadTeacherLogs() {
+      try {
+        const raw = localStorage.getItem(LOG_STORAGE_KEY);
+        teacherLogs = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        teacherLogs = [];
+      }
+      updateLogBadgeCount();
+    }
+
+    function saveTeacherLogs() {
+      try {
+        localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(teacherLogs));
+      } catch (e) {}
+      updateLogBadgeCount();
+    }
+
+    function updateLogBadgeCount() {
+      const badge = document.getElementById('log-count-badge');
+      if (badge) badge.textContent = teacherLogs.length;
+    }
+
+    function getFriendName(who) {
+      const n = (state[who].name || '').trim();
+      return n ? n : (who === 'f1' ? '친구 1' : '친구 2');
+    }
+
+    function getAvatar(avatarId) {
+      return AVATARS.find(a => a.id === avatarId) || AVATARS[0];
+    }
+
+    /* =========================================================================
+       5. 공통 UI 유틸 (토스트, 확인 모달, 꽃가루, 음성 입력)
+       ========================================================================= */
+    function showToast(msg, tone = 'emerald') {
+      const box = document.getElementById('toast-container');
+      const styles = {
+        emerald: 'bg-emerald-500 text-white border-emerald-200',
+        sky: 'bg-sky-500 text-white border-sky-200',
+        rose: 'bg-rose-500 text-white border-rose-200',
+        amber: 'bg-amber-400 text-slate-900 border-amber-200'
+      };
+      const el = document.createElement('div');
+      el.className = `px-5 py-3 rounded-full border-2 shadow-xl font-display text-sm sm:text-base transition-all duration-250 opacity-0 translate-y-2 ${styles[tone] || styles.emerald}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    function openConfirm(title, desc, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onOk;
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      SoundFX.click();
+    }
+
+    function resolveConfirm(ok) {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (ok && confirmCallback) confirmCallback();
+      confirmCallback = null;
+    }
+
+    function toggleMute() {
+      SoundFX.muted = !SoundFX.muted;
+      document.getElementById('mute-toggle-btn').textContent = SoundFX.muted ? '🔇' : '🔊';
+      showToast(SoundFX.muted ? '효과음을 껐어요.' : '효과음을 켰어요! 🎵', 'sky');
+    }
+
+    function launchConfetti() {
+      const colors = ['#FB7185', '#38BDF8', '#34D399', '#FBBF24', '#A78BFA'];
+      for (let i = 0; i < 42; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece rounded-full';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.width = (8 + Math.random() * 8) + 'px';
+        p.style.height = (8 + Math.random() * 10) + 'px';
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+        p.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+      }
+    }
+
+    function isSpeechSupported() {
+      return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    }
+
+    function startVoiceInput(targetType, who = null) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+      try {
+        if (activeRecognition) activeRecognition.abort();
+        const rec = new SpeechRec();
+        activeRecognition = rec;
+        rec.lang = 'ko-KR';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        showToast('🎤 지금 또박또박 말해 보세요...', 'sky');
+        rec.onresult = (event) => {
+          const text = event.results[0][0].transcript.trim();
+          if (!text) return;
+          if (targetType === 'reason' && who) {
+            state[who].reason = (state[who].reason ? state[who].reason + ' ' : '') + text;
+          } else if (targetType === 'encouragement' && who) {
+            if (state[who].encouragements.length < 4) {
+              state[who].encouragements.push(text);
+            }
+          } else if (targetType === 'solution') {
+            if (state.solutions.length < 4) {
+              state.solutions.push(text);
+            }
+          }
+          SoundFX.pop();
+          renderApp();
+        };
+        rec.onerror = () => {
+          showToast('음성 인식을 완료하지 못했어요. 직접 입력해 주세요!', 'amber');
+        };
+        rec.start();
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. 상단 3단계 유연한 스텝 바 & 단계 이동
+       ========================================================================= */
+    function renderStepProgressBar() {
+      const bar = document.getElementById('step-progress-bar');
+      const steps = [
+        { num: 1, icon: '💛', title: '1단계 · 감정 (감정 확인하기)', short: '1. 감정 확인' },
+        { num: 2, icon: '💌', title: '2단계 · 격려 (격려해주는 말하기)', short: '2. 격려 말하기' },
+        { num: 3, icon: '🤝', title: '3단계 · 해결 (해결 방법 찾기)', short: '3. 해결 찾기' }
+      ];
+
+      bar.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-1">
+            ${steps.map((s, idx) => {
+              const isCurrent = state.view === 'stage' && state.currentStage === s.num;
+              const isDone = (state.view === 'certificate' && state.completedAtStage >= s.num) ||
+                             (state.view === 'stage' && state.currentStage > s.num);
+              return `
+                <button type="button" onclick="navigateToStage(${s.num})"
+                  class="btn-clay flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full font-display text-xs sm:text-sm transition ${
+                    isCurrent
+                      ? 'bg-gradient-to-r from-rose-400 via-amber-400 to-sky-400 text-white shadow-md scale-[1.01]'
+                      : isDone
+                        ? 'bg-[#ECFDF5] text-emerald-800 border-2 border-emerald-300'
+                        : 'bg-white/90 text-slate-500 border border-slate-200 hover:bg-white'
+                  }">
+                  <span>${isDone ? '✅' : s.icon}</span>
+                  <span class="hidden md:inline">${s.title}</span>
+                  <span class="md:hidden">${s.short}</span>
+                </button>
+                ${idx < 2 ? `<span class="text-slate-300 font-black text-xs shrink-0">›</span>` : ''}
+              `;
+            }).join('')}
+          </div>
+
+          <div class="text-center sm:text-right">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/90 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+              🌱 1단계·2단계에서 마음이 풀리면 바로 마무리해도 좋아요!
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function navigateToStage(targetNum) {
+      if (targetNum === 2 && (state.f1.emotions.length === 0 || state.f2.emotions.length === 0)) {
+        showToast('먼저 1단계에서 두 친구 모두 감정 카드를 1개 이상 골라주세요! 💛', 'rose');
+        return;
+      }
+      if (targetNum === 3) {
+        if (state.f1.emotions.length === 0 || state.f2.emotions.length === 0) {
+          showToast('1단계에서 두 친구의 감정을 먼저 확인해 주세요!', 'rose');
+          return;
+        }
+        if (state.f1.encouragements.length === 0 || state.f2.encouragements.length === 0) {
+          showToast('2단계에서 서로에게 건넬 격려의 말을 1개 이상 골라주세요! 💌', 'rose');
+          return;
+        }
+      }
+      state.view = 'stage';
+      state.currentStage = targetNum;
+      SoundFX.click();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmNewStart() {
+      openConfirm('새 친구 대화 시작하기', '현재 작성 중인 내용을 비우고 새로운 마음 평화소 대화를 시작할까요?', () => {
+        resetSessionDirectly();
+      });
+    }
+
+    function resetSessionDirectly() {
+      stopBalloonBreathing();
+      const filterKeep = state.logFilterStage;
+      state = createInitialState();
+      state.logFilterStage = filterKeep;
+      SoundFX.pop();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('🕊️ 새로운 대화를 준비했어요!', 'sky');
+    }
+
+    function renderApp() {
+      renderStepProgressBar();
+      const main = document.getElementById('main-stage');
+      if (!main) return;
+
+      if (state.view === 'certificate') {
+        renderPeaceCertificateView(main);
+      } else if (state.currentStage === 1) {
+        renderStage1Emotion(main);
+      } else if (state.currentStage === 2) {
+        renderStage2Encouragement(main);
+      } else {
+        renderStage3Solution(main);
+      }
+    }
+
+    /* =========================================================================
+       7. 상단 공통 친구 설정 카드 (이름 & 8종 동물 아바타)
+       ========================================================================= */
+    function renderFriendsSetupHeader() {
+      const renderBox = (who, label, theme) => {
+        const f = state[who];
+        const curAv = getAvatar(f.avatar);
+        return `
+          <div class="${theme.bg} border-4 border-white rounded-[2rem] p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <span class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm shrink-0">${curAv.icon}</span>
+                <input type="text" maxlength="10" value="${f.name}"
+                  oninput="state['${who}'].name = this.value"
+                  placeholder="${label} 이름 입력"
+                  class="w-full px-3.5 py-2 rounded-2xl bg-white/95 border-2 ${theme.inputBorder} focus:outline-none font-display text-lg sm:text-xl text-slate-800" />
+              </div>
+              <span class="px-3 py-1 rounded-full ${theme.badge} text-white font-display text-xs shrink-0">${label}</span>
+            </div>
+
+            <!-- 8종 동물 아바타 선택 가로 바 -->
+            <div class="grid grid-cols-8 gap-1">
+              ${AVATARS.map(av => {
+                const selected = f.avatar === av.id;
+                return `
+                  <button type="button" onclick="state['${who}'].avatar='${av.id}'; SoundFX.click(); renderApp();"
+                    title="${av.name}"
+                    class="btn-clay py-1.5 rounded-xl border flex flex-col items-center justify-center transition ${
+                      selected
+                        ? `${theme.activeAv} border-white text-white shadow scale-105`
+                        : 'bg-white/85 border-white/70 hover:bg-white text-slate-600'
+                    }">
+                    <span class="text-lg sm:text-xl leading-none">${av.icon}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      return `
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${renderBox('f1', '친구 1', {
+            bg: 'bg-[#FFF1F2]/90',
+            badge: 'bg-rose-400',
+            inputBorder: 'border-rose-200 focus:border-rose-400',
+            activeAv: 'bg-rose-400'
+          })}
+          ${renderBox('f2', '친구 2', {
+            bg: 'bg-[#E0F2FE]/90',
+            badge: 'bg-sky-500',
+            inputBorder: 'border-sky-200 focus:border-sky-400',
+            activeAv: 'bg-sky-500'
+          })}
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       [1단계] 감정 : 감정 확인하기 (24종 분류 카드 + 마음 온도계 + 1단계 마무리 체크포인트)
+       ========================================================================= */
+    function renderStage1Emotion(stage) {
+      const speechOk = isSpeechSupported();
+
+      const renderFriendEmotionColumn = (who, theme) => {
+        const f = state[who];
+        const name = getFriendName(who);
+        const av = getAvatar(f.avatar);
+        const tempObj = HEART_THERMOMETER.find(t => t.level === f.temp) || HEART_THERMOMETER[2];
+
+        return `
+          <div class="${theme.panelBg} border-4 border-white rounded-[2.2rem] p-4 sm:p-6 shadow-xl space-y-5">
+            <!-- 헤더 -->
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${av.icon}</span>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-slate-800">${josa(name, '의/의')} 감정 확인하기</h3>
+                  <p class="text-xs font-bold ${theme.accentText}">지금 내 마음과 비슷한 감정을 최대 3개 고르세요</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white font-display text-xs sm:text-sm ${theme.accentText} shadow-sm">
+                ${f.emotions.length} / 3개
+              </span>
+            </div>
+
+            <!-- 4개 카테고리 × 6개 = 24종 감정 카드 -->
+            <div class="space-y-4">
+              ${EMOTION_CATEGORIES.map(cat => `
+                <div class="bg-white/80 rounded-3xl p-3.5 border border-white space-y-2">
+                  <div class="inline-block px-3 py-0.5 rounded-full text-xs font-display ${cat.badgeBg}">
+                    ${cat.title}
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    ${cat.items.map(item => {
+                      const selected = f.emotions.includes(item.label);
+                      return `
+                        <button type="button" onclick="toggleFriendEmotion('${who}', '${item.label}')"
+                          class="btn-clay py-2.5 px-2 rounded-2xl border-2 flex items-center justify-center gap-1.5 text-center transition ${
+                            selected
+                              ? `${cat.activeCard} shadow-md scale-[1.03]`
+                              : 'bg-white border-slate-100 hover:border-slate-300 text-slate-700'
+                          }">
+                          <span class="text-xl leading-none">${item.icon}</span>
+                          <span class="font-display text-xs sm:text-sm leading-tight">${item.label}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- 직접 감정 단어 추가하기 -->
+            <div class="flex gap-2">
+              <input id="custom-emo-${who}" type="text" maxlength="14" value="${f.customEmotionInput}"
+                oninput="state['${who}'].customEmotionInput = this.value"
+                onkeydown="if(event.key==='Enter') addCustomEmotion('${who}')"
+                placeholder="다른 감정 직접 입력 (예: 😟 조마조마해요)"
+                class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/95 border-2 border-white focus:border-amber-400 outline-none text-xs sm:text-sm font-medium" />
+              <button type="button" onclick="addCustomEmotion('${who}')"
+                class="btn-clay px-4 py-2.5 rounded-2xl bg-amber-400 text-slate-900 font-display text-xs sm:text-sm shadow-sm shrink-0">
+                + 추가
+              </button>
+            </div>
+
+            <!-- 선택된 감정 배지 미리보기 -->
+            ${f.emotions.length ? `
+              <div class="flex flex-wrap items-center gap-1.5 bg-white/90 px-3.5 py-2.5 rounded-2xl border border-white">
+                <span class="text-xs font-bold text-slate-400 mr-1">선택한 마음:</span>
+                ${f.emotions.map(lbl => `
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full ${theme.chipBg} font-display text-xs sm:text-sm">
+                    <span>${lbl}</span>
+                    <button type="button" onclick="toggleFriendEmotion('${who}', '${lbl}')" class="font-sans font-black opacity-70 hover:opacity-100 ml-0.5">✕</button>
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <!-- 5단계 마음 온도계 -->
+            <div class="bg-white/90 rounded-3xl p-4 border border-white space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm sm:text-base text-slate-800">🌡️ 마음 온도계</span>
+                <span class="text-xs font-bold ${tempObj.text}">${tempObj.label}</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${HEART_THERMOMETER.map(t => {
+                  const active = f.temp === t.level;
+                  return `
+                    <button type="button" onclick="state['${who}'].temp=${t.level}; SoundFX.click(); renderApp();"
+                      class="btn-clay py-2 rounded-xl font-display text-xs sm:text-sm border-2 transition ${
+                        active ? `${t.bg} text-white border-white shadow scale-105` : 'bg-slate-50 border-slate-200 text-slate-500'
+                      }">
+                      ${t.level}단계
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 선택 입력: 왜 그런 마음이 들었나요? -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-600">✏️ 왜 그런 마음이 들었나요? (선택 입력)</label>
+              <div class="relative flex items-center">
+                <input type="text" maxlength="60" value="${f.reason}"
+                  oninput="state['${who}'].reason = this.value"
+                  placeholder="예: 내 차례인데 친구가 먼저 가져가서 속상했어"
+                  class="w-full px-3.5 py-2.5 ${speechOk ? 'pr-10' : ''} rounded-2xl bg-white/95 border-2 border-white focus:border-sky-300 outline-none text-xs sm:text-sm" />
+                ${speechOk ? `
+                  <button type="button" onclick="startVoiceInput('reason', '${who}')" title="음성 입력"
+                    class="absolute right-2 w-7 h-7 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs">
+                    🎤
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const isF1Tab = state.mobileFriendTab === 'f1';
+
+      stage.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          ${renderFriendsSetupHeader()}
+
+          <!-- 단계 타이틀 -->
+          <div class="text-center space-y-1">
+            <span class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-800 font-display text-xs sm:text-sm">1단계 · 감정 (감정 확인하기)</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">💛 지금 내 마음이 어떤지 서로 확인해 보아요</h2>
+            <p class="text-xs sm:text-sm text-slate-500">감정을 솔직하게 알아차리고 나누는 것만으로도 마음이 한결 가벼워질 수 있어요.</p>
+          </div>
+
+          <!-- 좁은 모바일 전용 친구 전환 탭 -->
+          <div class="md:hidden grid grid-cols-2 gap-2 bg-white/90 p-1.5 rounded-full border-2 border-rose-100 shadow-sm">
+            <button type="button" onclick="state.mobileFriendTab='f1'; SoundFX.click(); renderApp();"
+              class="py-2 rounded-full font-display text-sm transition ${isF1Tab ? 'bg-rose-400 text-white shadow' : 'text-slate-500'}">
+              ${getAvatar(state.f1.avatar).icon} ${getFriendName('f1')} (${state.f1.emotions.length}/3)
+            </button>
+            <button type="button" onclick="state.mobileFriendTab='f2'; SoundFX.click(); renderApp();"
+              class="py-2 rounded-full font-display text-sm transition ${!isF1Tab ? 'bg-sky-500 text-white shadow' : 'text-slate-500'}">
+              ${getAvatar(state.f2.avatar).icon} ${getFriendName('f2')} (${state.f2.emotions.length}/3)
+            </button>
+          </div>
+
+          <!-- 친구 1 & 친구 2 감정 선택 보드 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="${isF1Tab ? 'block' : 'hidden md:block'}">
+              ${renderFriendEmotionColumn('f1', {
+                panelBg: 'bg-gradient-to-br from-[#FFF1F2] via-white to-[#FFFBEB]',
+                accentText: 'text-rose-700',
+                chipBg: 'bg-rose-100 text-rose-800'
+              })}
+            </div>
+            <div class="${!isF1Tab ? 'block' : 'hidden md:block'}">
+              ${renderFriendEmotionColumn('f2', {
+                panelBg: 'bg-gradient-to-br from-[#E0F2FE] via-white to-[#ECFDF5]',
+                accentText: 'text-sky-700',
+                chipBg: 'bg-sky-100 text-sky-800'
+              })}
+            </div>
+          </div>
+
+          <!-- ★ 1단계 해소 체크포인트 박스 (여기서 끝내도 OK / 2단계 이동 선택) ★ -->
+          <section class="bg-gradient-to-r from-[#ECFDF5] via-white to-[#FFF1F2] rounded-[2.2rem] p-6 sm:p-7 border-4 border-white shadow-xl text-center space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display text-xs sm:text-sm">
+              <span>🌿 마음 확인 체크포인트</span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 break-keep">
+              서로의 감정을 확인한 지금, 마음이 풀렸나요?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto break-keep">
+              꼭 3단계까지 다 하지 않아도 괜찮아요! <strong>1단계에서 서로의 마음을 이해하고 가벼워졌다면 여기서 마무리해도 아주 훌륭해요.</strong>
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-3xl mx-auto pt-1">
+              <button type="button" onclick="completeAtStage(1)"
+                class="btn-clay py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-105 text-white font-display font-bold text-base sm:text-lg shadow-lg border-2 border-white">
+                ✨ 네, 마음이 풀렸어요! (1단계에서 마무리하기)
+              </button>
+
+              <button type="button" onclick="goToStage2FromStage1()"
+                class="btn-clay py-4 px-5 rounded-2xl bg-gradient-to-r from-rose-400 to-amber-400 hover:brightness-105 text-white font-display font-bold text-base sm:text-lg shadow-lg border-2 border-white">
+                💬 아직 마음이 남아 있어요 → 2단계(격려)로 이동
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleFriendEmotion(who, label) {
+      const list = state[who].emotions;
+      const idx = list.indexOf(label);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        SoundFX.click();
+      } else {
+        if (list.length >= 3) {
+          showToast('감정 카드는 한 사람당 최대 3개까지 고를 수 있어요!', 'amber');
+          return;
+        }
+        list.push(label);
+        SoundFX.pop();
+      }
+      renderApp();
+    }
+
+    function addCustomEmotion(who) {
+      const input = document.getElementById(`custom-emo-${who}`);
+      const val = (input ? input.value : state[who].customEmotionInput).trim();
+      if (!val) return;
+      if (state[who].emotions.length >= 3) {
+        showToast('감정 카드는 최대 3개까지 고를 수 있어요!', 'amber');
+        return;
+      }
+      if (!state[who].emotions.includes(val)) {
+        state[who].emotions.push(val);
+      }
+      state[who].customEmotionInput = '';
+      SoundFX.pop();
+      renderApp();
+    }
+
+    function goToStage2FromStage1() {
+      if (state.f1.emotions.length === 0 || state.f2.emotions.length === 0) {
+        showToast('두 친구 모두 지금 느끼는 감정을 1개 이상 선택해 주세요! 💛', 'rose');
+        return;
+      }
+      state.currentStage = 2;
+      SoundFX.pop();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       [2단계] 격려 : 격려해주는 말하기 (20종 분류 격려 말 + 직접 들려주기 체크 + 2단계 체크포인트)
+       ========================================================================= */
+    function renderStage2Encouragement(stage) {
+      const f1Name = getFriendName('f1');
+      const f2Name = getFriendName('f2');
+      const f1Av = getAvatar(state.f1.avatar);
+      const f2Av = getAvatar(state.f2.avatar);
+      const speechOk = isSpeechSupported();
+
+      const renderEncouragementPanel = (speakerWho, listenerWho, theme) => {
+        const speakerName = getFriendName(speakerWho);
+        const listenerName = getFriendName(listenerWho);
+        const speakerAv = getAvatar(state[speakerWho].avatar);
+        const selectedPhrases = state[speakerWho].encouragements;
+        const spokeDone = state[speakerWho].spokeEncouragement;
+
+        return `
+          <div class="${theme.panelBg} border-4 border-white rounded-[2.2rem] p-4 sm:p-6 shadow-xl space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- 상단 헤더 -->
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-white">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${speakerAv.icon}</span>
+                  <div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">
+                      ${josa(speakerName, '이/가')} ${josa(listenerName, '에게/에게')} 건네는 격려
+                    </h3>
+                    <p class="text-xs font-bold ${theme.accentText}">친구의 마음을 토닥여 줄 말을 골라보세요 (최대 4개)</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white font-display text-xs ${theme.accentText} shadow-sm">
+                  ${selectedPhrases.length} / 4개
+                </span>
+              </div>
+
+              <!-- 4개 카테고리 × 5개 = 20종 격려 문구 라이브러리 -->
+              <div class="space-y-3">
+                ${ENCOURAGEMENT_CATEGORIES.map(cat => `
+                  <div class="bg-white/85 rounded-3xl p-3.5 border border-white space-y-2">
+                    <div class="font-display text-xs sm:text-sm text-slate-700">${cat.title}</div>
+                    <div class="space-y-1.5">
+                      ${cat.phrases.map(phrase => {
+                        const isSel = selectedPhrases.includes(phrase);
+                        return `
+                          <button type="button" onclick="toggleEncouragement('${speakerWho}', '${phrase.replace(/'/g, "\\'")}')"
+                            class="btn-clay w-full text-left px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold leading-snug break-keep transition flex items-center justify-between gap-2 ${
+                              isSel ? cat.activeCls : `${cat.chipBg} text-slate-700`
+                            }">
+                            <span>“${phrase}”</span>
+                            <span class="shrink-0 text-xs font-black">${isSel ? '✓' : '+'}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- 나만의 격려 문장 직접 입력 & 음성 입력 -->
+              <div class="flex gap-2">
+                <div class="relative flex-1 flex items-center">
+                  <input id="custom-enc-${speakerWho}" type="text" maxlength="60" value="${state[speakerWho].customEncInput}"
+                    oninput="state['${speakerWho}'].customEncInput = this.value"
+                    onkeydown="if(event.key==='Enter') addCustomEncouragement('${speakerWho}')"
+                    placeholder="직접 격려의 말 적기 (예: 아까 놀라게 해서 미안해!)"
+                    class="w-full px-3.5 py-2.5 ${speechOk ? 'pr-10' : ''} rounded-2xl bg-white border-2 border-white focus:border-amber-400 outline-none text-xs sm:text-sm" />
+                  ${speechOk ? `
+                    <button type="button" onclick="startVoiceInput('encouragement', '${speakerWho}')" title="음성 입력"
+                      class="absolute right-2 w-7 h-7 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs">
+                      🎤
+                    </button>
+                  ` : ''}
+                </div>
+                <button type="button" onclick="addCustomEncouragement('${speakerWho}')"
+                  class="btn-clay px-4 py-2.5 rounded-2xl bg-amber-400 text-slate-900 font-display text-xs sm:text-sm shadow-sm shrink-0">
+                  + 추가
+                </button>
+              </div>
+            </div>
+
+            <!-- 직접 말로 들려주기 확인 버튼 -->
+            <div class="pt-2">
+              <button type="button" onclick="toggleSpokeEncouragement('${speakerWho}')"
+                class="btn-clay w-full py-3.5 px-4 rounded-2xl font-display text-sm sm:text-base border-2 border-white shadow-md flex items-center justify-center gap-2 transition ${
+                  spokeDone
+                    ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-white'
+                    : 'bg-white hover:bg-amber-50 text-slate-700'
+                }">
+                <span>${spokeDone ? '✅' : '🗣️'}</span>
+                <span>서로 눈을 맞추고 격려의 말을 직접 들려주었어요!</span>
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      stage.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <!-- 상단: 1단계에서 확인한 두 친구의 감정 요약 스트립 -->
+          <section class="bg-white/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-md">
+            <div class="text-xs font-display text-slate-400 mb-2">💛 1단계에서 우리가 나눈 마음 기억하기</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-2xl bg-[#FFF1F2]/80 border border-rose-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-2xl shrink-0">${f1Av.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-display text-sm text-rose-900">${f1Name}</div>
+                    <div class="text-xs font-bold text-slate-700 truncate">${state.f1.emotions.join(' · ')}</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-rose-700 font-display text-xs shrink-0">온도 ${state.f1.temp}단계</span>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-[#E0F2FE]/80 border border-sky-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-2xl shrink-0">${f2Av.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-display text-sm text-sky-900">${f2Name}</div>
+                    <div class="text-xs font-bold text-slate-700 truncate">${state.f2.emotions.join(' · ')}</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-sky-700 font-display text-xs shrink-0">온도 ${state.f2.temp}단계</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="text-center space-y-1">
+            <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-display text-xs sm:text-sm">2단계 · 격려 (격려해주는 말하기)</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">💌 친구의 마음을 다독이는 따뜻한 말을 건네 보아요</h2>
+            <p class="text-xs sm:text-sm text-slate-500">아래 문장 카드를 고르거나 직접 적은 뒤, 친구 얼굴을 보고 소리 내어 읽어주세요.</p>
+          </div>
+
+          <!-- 양쪽 친구 격려 문장 선택 보드 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${renderEncouragementPanel('f1', 'f2', {
+              panelBg: 'bg-gradient-to-br from-[#FFF1F2] via-white to-[#FFFBEB]',
+              accentText: 'text-rose-700'
+            })}
+            ${renderEncouragementPanel('f2', 'f1', {
+              panelBg: 'bg-gradient-to-br from-[#E0F2FE] via-white to-[#ECFDF5]',
+              accentText: 'text-sky-700'
+            })}
+          </div>
+
+          <!-- ★ 2단계 해소 체크포인트 박스 (여기서 끝내도 OK / 3단계 이동 선택) ★ -->
+          <section class="bg-gradient-to-r from-[#FFFBEB] via-white to-[#ECFDF5] rounded-[2.2rem] p-6 sm:p-7 border-4 border-white shadow-xl text-center space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-display text-xs sm:text-sm">
+              <span>💛 마음 풀림 체크포인트</span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 break-keep">
+              따뜻한 격려의 말을 나누고 마음이 풀렸나요?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto break-keep">
+              서로의 진심 어린 격려로 이미 괜찮아졌다면 <strong>2단계에서 대화를 마무리해도 좋아요!</strong> 앞으로 지킬 약속까지 정하고 싶다면 3단계로 이동해 주세요.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-3xl mx-auto pt-1">
+              <button type="button" onclick="completeAtStage(2)"
+                class="btn-clay py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-105 text-white font-display font-bold text-base sm:text-lg shadow-lg border-2 border-white">
+                🌈 네, 이제 마음이 풀렸어요! (2단계에서 마무리하기)
+              </button>
+
+              <button type="button" onclick="goToStage3FromStage2()"
+                class="btn-clay py-4 px-5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:brightness-105 text-white font-display font-bold text-base sm:text-lg shadow-lg border-2 border-white">
+                🤝 함께 약속을 정하고 싶어요 → 3단계(해결)로 이동
+              </button>
+            </div>
+          </section>
+
+          <div class="flex justify-start">
+            <button type="button" onclick="navigateToStage(1)"
+              class="btn-clay px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 font-display text-sm text-slate-600 shadow-sm">
+              ◀ 1단계(감정 확인)로 돌아가기
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleEncouragement(who, phrase) {
+      const list = state[who].encouragements;
+      const idx = list.indexOf(phrase);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        SoundFX.click();
+      } else {
+        if (list.length >= 4) {
+          showToast('격려의 말은 한 사람당 최대 4개까지 고를 수 있어요!', 'amber');
+          return;
+        }
+        list.push(phrase);
+        SoundFX.pop();
+      }
+      renderApp();
+    }
+
+    function addCustomEncouragement(who) {
+      const input = document.getElementById(`custom-enc-${who}`);
+      const val = (input ? input.value : state[who].customEncInput).trim();
+      if (!val) return;
+      if (state[who].encouragements.length >= 4) {
+        showToast('격려의 말은 최대 4개까지 고를 수 있어요!', 'amber');
+        return;
+      }
+      if (!state[who].encouragements.includes(val)) {
+        state[who].encouragements.push(val);
+      }
+      state[who].customEncInput = '';
+      SoundFX.pop();
+      renderApp();
+    }
+
+    function toggleSpokeEncouragement(who) {
+      state[who].spokeEncouragement = !state[who].spokeEncouragement;
+      if (state[who].spokeEncouragement) {
+        SoundFX.pop();
+        showToast('🗣️ 따뜻한 격려의 말을 직접 들려주었군요! 멋져요!', 'emerald');
+      } else {
+        SoundFX.click();
+      }
+      renderApp();
+    }
+
+    function goToStage3FromStage2() {
+      if (state.f1.encouragements.length === 0 || state.f2.encouragements.length === 0) {
+        showToast('두 친구 모두 서로에게 건넬 격려의 말을 1개 이상 선택해 주세요! 💌', 'rose');
+        return;
+      }
+      state.currentStage = 3;
+      SoundFX.pop();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       [3단계] 해결 : 해결 방법 찾기 (20종 분류 해결책 + 쌍둥이 화해 도장)
+       ========================================================================= */
+    function renderStage3Solution(stage) {
+      const f1Name = getFriendName('f1');
+      const f2Name = getFriendName('f2');
+      const f1Av = getAvatar(state.f1.avatar);
+      const f2Av = getAvatar(state.f2.avatar);
+      const speechOk = isSpeechSupported();
+      const bothStamped = state.f1.stamped && state.f2.stamped;
+
+      stage.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="text-center space-y-1">
+            <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display text-xs sm:text-sm">3단계 · 해결 (해결 방법 찾기)</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">🤝 앞으로 우리 둘이 함께 실천할 해결 방법을 골라요</h2>
+            <p class="text-xs sm:text-sm text-slate-500">우리가 지킬 수 있는 구체적인 약속을 최대 4개 고르고, 나란히 화해 도장을 찍어주세요!</p>
+          </div>
+
+          <!-- 4개 카테고리 × 5개 = 20종 해결 방법 라이브러리 -->
+          <section class="bg-white/95 rounded-[2.2rem] p-5 sm:p-6 border-4 border-white shadow-xl space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">🌈 함께 지킬 해결 방법 선택하기</h3>
+              <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display text-xs sm:text-sm">
+                ${state.solutions.length} / 4개 선택됨
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${SOLUTION_CATEGORIES.map(cat => `
+                <div class="bg-[#FFFDF9] rounded-3xl p-4 border-2 border-slate-100 space-y-2.5">
+                  <span class="inline-block px-3 py-0.5 rounded-full text-xs font-display ${cat.badgeBg}">
+                    ${cat.title}
+                  </span>
+                  <div class="space-y-1.5">
+                    ${cat.items.map(item => {
+                      const isSel = state.solutions.includes(item);
+                      return `
+                        <button type="button" onclick="toggleSolutionItem('${item.replace(/'/g, "\\'")}')"
+                          class="btn-clay w-full text-left px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold leading-snug break-keep transition flex items-center justify-between gap-2 ${
+                            isSel ? cat.activeCls : 'bg-white border-slate-200 hover:border-emerald-300 text-slate-700'
+                          }">
+                          <span>✔ ${item}</span>
+                          <span class="shrink-0 font-black">${isSel ? '✓' : '+'}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- 우리만의 해결 약속 직접 추가 -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1 flex items-center">
+                <input id="custom-sol-input" type="text" maxlength="55" value="${state.customSolutionInput}"
+                  oninput="state.customSolutionInput = this.value"
+                  onkeydown="if(event.key==='Enter') addCustomSolution()"
+                  placeholder="우리 둘만의 해결 약속 직접 적기 (예: 점심시간에 같이 피구 팀 하기)"
+                  class="w-full px-4 py-3 ${speechOk ? 'pr-11' : ''} rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-emerald-400 outline-none text-xs sm:text-sm font-medium" />
+                ${speechOk ? `
+                  <button type="button" onclick="startVoiceInput('solution')" title="음성 입력"
+                    class="absolute right-2.5 w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-sm">
+                    🎤
+                  </button>
+                ` : ''}
+              </div>
+              <button type="button" onclick="addCustomSolution()"
+                class="btn-clay px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display text-sm sm:text-base shadow-sm shrink-0">
+                + 약속 추가
+              </button>
+            </div>
+
+            <!-- 선택된 해결 약속 목록 요약 -->
+            ${state.solutions.length ? `
+              <div class="flex flex-wrap gap-2 bg-[#ECFDF5] p-3.5 rounded-2xl border border-emerald-200">
+                ${state.solutions.map(sol => `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-emerald-900 font-bold text-xs sm:text-sm shadow-sm">
+                    <span>🤝 ${sol}</span>
+                    <button type="button" onclick="toggleSolutionItem('${sol.replace(/'/g, "\\'")}')" class="text-rose-500 font-black ml-1">✕</button>
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- 쌍둥이 화해 도장 패드 -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" onclick="stampFriend('f1')"
+              class="btn-clay relative rounded-[2.2rem] p-6 border-4 border-white shadow-xl flex flex-col items-center justify-center gap-2 min-h-[165px] transition ${
+                state.f1.stamped
+                  ? 'bg-gradient-to-br from-rose-400 to-pink-500 text-white'
+                  : 'bg-[#FFF1F2] hover:bg-rose-100 text-rose-900'
+              }">
+              <span class="text-4xl">${f1Av.icon}</span>
+              <div class="font-display font-bold text-xl sm:text-2xl">${f1Name} 약속 도장</div>
+              <div class="text-xs sm:text-sm font-bold opacity-85">
+                ${state.f1.stamped ? '도장 쾅! 함께 지킬게요 ✨' : '여기를 눌러 도장을 찍어주세요!'}
+              </div>
+              ${state.f1.stamped ? `
+                <div class="absolute top-3 right-4 w-16 h-16 rounded-full border-4 border-white bg-amber-400 text-slate-900 font-display text-xs flex flex-col items-center justify-center animate-stamp shadow-lg">
+                  <span>약속완료</span>
+                  <span class="text-base">🖐️</span>
+                </div>
+              ` : ''}
+            </button>
+
+            <button type="button" onclick="stampFriend('f2')"
+              class="btn-clay relative rounded-[2.2rem] p-6 border-4 border-white shadow-xl flex flex-col items-center justify-center gap-2 min-h-[165px] transition ${
+                state.f2.stamped
+                  ? 'bg-gradient-to-br from-sky-400 to-blue-500 text-white'
+                  : 'bg-[#E0F2FE] hover:bg-sky-100 text-sky-900'
+              }">
+              <span class="text-4xl">${f2Av.icon}</span>
+              <div class="font-display font-bold text-xl sm:text-2xl">${f2Name} 약속 도장</div>
+              <div class="text-xs sm:text-sm font-bold opacity-85">
+                ${state.f2.stamped ? '도장 쾅! 함께 지킬게요 ✨' : '여기를 눌러 도장을 찍어주세요!'}
+              </div>
+              ${state.f2.stamped ? `
+                <div class="absolute top-3 right-4 w-16 h-16 rounded-full border-4 border-white bg-amber-400 text-slate-900 font-display text-xs flex flex-col items-center justify-center animate-stamp shadow-lg">
+                  <span>약속완료</span>
+                  <span class="text-base">🖐️</span>
+                </div>
+              ` : ''}
+            </button>
+          </section>
+
+          <!-- 3단계 최종 완료 버튼 -->
+          <div class="text-center space-y-3">
+            <button type="button" onclick="completeAtStage(3)" ${!bothStamped ? 'disabled' : ''}
+              class="btn-clay w-full sm:w-auto px-10 py-4 sm:py-5 rounded-full font-display font-bold text-lg sm:text-2xl border-4 border-white shadow-xl transition ${
+                bothStamped
+                  ? 'bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 text-white cursor-pointer hover:brightness-105'
+                  : 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+              }">
+              ${bothStamped ? '🎉 3단계 해결 약속까지 모두 완료하기!' : '🔒 두 친구 모두 위에서 약속 도장을 찍어주세요'}
+            </button>
+          </div>
+
+          <div class="flex justify-start">
+            <button type="button" onclick="navigateToStage(2)"
+              class="btn-clay px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border-2 border-slate-200 font-display text-sm text-slate-600 shadow-sm">
+              ◀ 2단계(격려 말하기)로 돌아가기
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSolutionItem(item) {
+      const idx = state.solutions.indexOf(item);
+      if (idx >= 0) {
+        state.solutions.splice(idx, 1);
+        SoundFX.click();
+      } else {
+        if (state.solutions.length >= 4) {
+          showToast('해결 약속은 최대 4개까지 고를 수 있어요!', 'amber');
+          return;
+        }
+        state.solutions.push(item);
+        SoundFX.pop();
+      }
+      renderApp();
+    }
+
+    function addCustomSolution() {
+      const input = document.getElementById('custom-sol-input');
+      const val = (input ? input.value : state.customSolutionInput).trim();
+      if (!val) return;
+      if (state.solutions.length >= 4) {
+        showToast('해결 약속은 최대 4개까지 고를 수 있어요!', 'amber');
+        return;
+      }
+      if (!state.solutions.includes(val)) {
+        state.solutions.push(val);
+      }
+      state.customSolutionInput = '';
+      SoundFX.pop();
+      renderApp();
+    }
+
+    function stampFriend(who) {
+      if (state.solutions.length === 0) {
+        showToast('먼저 위에서 함께 실천할 해결 방법을 1개 이상 골라주세요! 🌈', 'amber');
+        return;
+      }
+      state[who].stamped = !state[who].stamped;
+      if (state[who].stamped) {
+        SoundFX.stamp();
+      } else {
+        SoundFX.click();
+      }
+      renderApp();
+    }
+
+    /* =========================================================================
+       8. 어느 단계(1 / 2 / 3단계)에서든 마무리 완료 & 동적 화해 인증서 생성
+       ========================================================================= */
+    function completeAtStage(stageNum) {
+      if (state.f1.emotions.length === 0 || state.f2.emotions.length === 0) {
+        showToast('두 친구 모두 1단계 감정 카드를 1개 이상 선택해 주세요! 💛', 'rose');
+        return;
+      }
+      if (stageNum >= 2 && (state.f1.encouragements.length === 0 || state.f2.encouragements.length === 0)) {
+        showToast('2단계에서 두 친구 모두 격려의 말을 1개 이상 선택해 주세요! 💌', 'rose');
+        return;
+      }
+      if (stageNum === 3 && (state.solutions.length === 0 || !state.f1.stamped || !state.f2.stamped)) {
+        showToast('해결 방법을 고르고 두 친구 모두 약속 도장을 찍어주세요! 🤝', 'rose');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      state.completedAtStage = stageNum;
+      state.savedTimestamp = dateStr;
+      state.view = 'certificate';
+
+      // 선생님 기록장 자동 저장
+      const record = {
+        id: 'peace-' + Date.now(),
+        timestamp: dateStr,
+        completedStage: stageNum,
+        f1: {
+          name: getFriendName('f1'),
+          avatar: state.f1.avatar,
+          emotions: [...state.f1.emotions],
+          temp: state.f1.temp,
+          reason: state.f1.reason.trim(),
+          encouragements: [...state.f1.encouragements]
+        },
+        f2: {
+          name: getFriendName('f2'),
+          avatar: state.f2.avatar,
+          emotions: [...state.f2.emotions],
+          temp: state.f2.temp,
+          reason: state.f2.reason.trim(),
+          encouragements: [...state.f2.encouragements]
+        },
+        solutions: [...state.solutions]
+      };
+
+      teacherLogs.unshift(record);
+      saveTeacherLogs();
+
+      SoundFX.celebrate();
+      launchConfetti();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStageBadgeMeta(stageNum) {
+      if (stageNum === 1) {
+        return {
+          badgeText: '🌿 1단계 [감정 확인하기]에서 마음의 평화를 찾았어요!',
+          subText: '서로의 감정을 솔직하게 알아차리고 나누는 것만으로도 충분히 화해할 수 있어요 👏',
+          pillBg: 'bg-emerald-500 text-white',
+          cardBorder: 'border-emerald-300'
+        };
+      }
+      if (stageNum === 2) {
+        return {
+          badgeText: '💛 2단계 [격려해주는 말하기]에서 마음의 평화를 찾았어요!',
+          subText: '친구의 마음을 다독이는 따뜻한 응원과 진심 어린 말 한마디가 큰 힘이 되었어요 👏',
+          pillBg: 'bg-amber-400 text-slate-900',
+          cardBorder: 'border-amber-300'
+        };
+      }
+      return {
+        badgeText: '🏆 3단계 [해결 방법 찾기]까지 함께 약속하며 평화를 찾았어요!',
+        subText: '감정 확인부터 격려, 구체적인 해결 약속까지 끝까지 함께해 낸 두 친구가 정말 멋져요 👏',
+        pillBg: 'bg-gradient-to-r from-rose-400 via-amber-400 to-sky-400 text-white',
+        cardBorder: 'border-sky-300'
+      };
+    }
+
+    function renderPeaceCertificateView(stage) {
+      const sNum = state.completedAtStage || 1;
+      const meta = getStageBadgeMeta(sNum);
+      const f1Name = getFriendName('f1');
+      const f2Name = getFriendName('f2');
+      const f1Av = getAvatar(state.f1.avatar);
+      const f2Av = getAvatar(state.f2.avatar);
+
+      stage.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 animate-pop">
+          <!-- 동적 마음 평화 인증서 카드 -->
+          <section id="peace-certificate-card"
+            class="bg-gradient-to-br from-[#FFF1F2] via-[#FFFDF9] to-[#E0F2FE] rounded-[2.5rem] p-6 sm:p-10 border-4 ${meta.cardBorder} shadow-2xl space-y-6">
+
+            <!-- 인증서 헤더 -->
+            <div class="text-center space-y-2.5 border-b-2 border-dashed border-amber-200 pb-6">
+              <div class="inline-block px-4 py-1.5 rounded-full ${meta.pillBg} font-display text-xs sm:text-base shadow">
+                ${meta.badgeText}
+              </div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800">
+                🕊️ 우리 반 마음 평화 인증서
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-600 break-keep">${meta.subText}</p>
+              <p class="text-xs text-slate-400 font-bold">${state.savedTimestamp}</p>
+            </div>
+
+            <!-- 1단계 기록: 우리가 확인한 감정 -->
+            <div class="space-y-2.5">
+              <h3 class="font-display font-bold text-lg text-slate-800">💛 1단계 · 우리가 확인한 서로의 감정</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="bg-white/95 rounded-3xl p-4 border-2 border-rose-200 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display text-lg text-rose-900">${f1Av.icon} ${f1Name}</span>
+                    <span class="text-xs font-bold text-rose-600">마음 온도 ${state.f1.temp}단계</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${state.f1.emotions.map(e => `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-display text-xs">${e}</span>`).join('')}
+                  </div>
+                  ${state.f1.reason ? `<p class="text-xs text-slate-600 pt-1">“${state.f1.reason}”</p>` : ''}
+                </div>
+
+                <div class="bg-white/95 rounded-3xl p-4 border-2 border-sky-200 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display text-lg text-sky-900">${f2Av.icon} ${f2Name}</span>
+                    <span class="text-xs font-bold text-sky-600">마음 온도 ${state.f2.temp}단계</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${state.f2.emotions.map(e => `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-display text-xs">${e}</span>`).join('')}
+                  </div>
+                  ${state.f2.reason ? `<p class="text-xs text-slate-600 pt-1">“${state.f2.reason}”</p>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- 2단계 기록 (2단계 이상 완료 시 표시) -->
+            ${sNum >= 2 ? `
+              <div class="space-y-2.5">
+                <h3 class="font-display font-bold text-lg text-slate-800">💌 2단계 · 서로에게 건넨 격려의 말</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div class="bg-[#FFFBEB] rounded-3xl p-4 border-2 border-amber-200 space-y-1.5">
+                    <div class="font-display text-sm text-amber-900">${f1Av.icon} ${josa(f1Name, '이/가')} ${josa(f2Name, '에게/에게')}</div>
+                    <ul class="space-y-1 text-xs sm:text-sm font-bold text-slate-700">
+                      ${state.f1.encouragements.map(p => `<li>“${p}”</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="bg-[#FFFBEB] rounded-3xl p-4 border-2 border-amber-200 space-y-1.5">
+                    <div class="font-display text-sm text-amber-900">${f2Av.icon} ${josa(f2Name, '이/가')} ${josa(f1Name, '에게/에게')}</div>
+                    <ul class="space-y-1 text-xs sm:text-sm font-bold text-slate-700">
+                      ${state.f2.encouragements.map(p => `<li>“${p}”</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 3단계 기록 (3단계 완료 시 표시) -->
+            ${sNum >= 3 ? `
+              <div class="space-y-2.5">
+                <h3 class="font-display font-bold text-lg text-slate-800">🤝 3단계 · 함께 실천하기로 약속한 해결 방법</h3>
+                <div class="bg-[#ECFDF5] rounded-3xl p-4 sm:p-5 border-2 border-emerald-200">
+                  <ul class="space-y-1.5 text-sm sm:text-base font-bold text-emerald-950">
+                    ${state.solutions.map(sol => `<li class="flex items-center gap-2"><span>✔</span><span>${sol}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 두 친구 인증 서명 배지 -->
+            <div class="flex flex-wrap items-center justify-around gap-4 pt-3">
+              <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-rose-100 border-2 border-white shadow-sm">
+                <span class="text-2xl">${f1Av.icon}</span>
+                <span class="font-display text-lg text-slate-800">${f1Name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white font-display text-xs">마음 평화 ✨</span>
+              </div>
+
+              <span class="text-2xl">🕊️</span>
+
+              <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-sky-100 border-2 border-white shadow-sm">
+                <span class="text-2xl">${f2Av.icon}</span>
+                <span class="font-display text-lg text-slate-800">${f2Name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-500 text-white font-display text-xs">마음 평화 ✨</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 하단 저장 / 인쇄 / 새 대화 버튼 -->
+          <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="downloadCertificatePNG()"
+              class="btn-clay py-4 px-5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display text-base sm:text-lg shadow-md flex items-center justify-center gap-2">
+              <span>🖼️</span>
+              <span>인증서 이미지 저장 (PNG)</span>
+            </button>
+
+            <button type="button" onclick="window.print()"
+              class="btn-clay py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base sm:text-lg shadow-md flex items-center justify-center gap-2">
+              <span>🖨️</span>
+              <span>인증서 인쇄 / PDF</span>
+            </button>
+
+            <button type="button" onclick="resetSessionDirectly()"
+              class="btn-clay py-4 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display text-base sm:text-lg shadow-md flex items-center justify-center gap-2">
+              <span>🌱</span>
+              <span>새 친구 대화 시작하기</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. HTML5 Canvas 마음 평화 인증서 PNG 다운로드
+       ========================================================================= */
+    function downloadCertificatePNG() {
+      try {
+        const sNum = state.completedAtStage || 1;
+        const meta = getStageBadgeMeta(sNum);
+        const f1Name = getFriendName('f1');
+        const f2Name = getFriendName('f2');
+        const f1Av = getAvatar(state.f1.avatar);
+        const f2Av = getAvatar(state.f2.avatar);
+
+        const canvas = document.createElement('canvas');
+        const W = 920;
+        const H = sNum === 1 ? 680 : sNum === 2 ? 930 : 1140;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#FDA4AF';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(24, 24, W - 48, H - 48, 34);
+        ctx.stroke();
+
+        // 상단 헤더 배너
+        const grad = ctx.createLinearGradient(44, 44, W - 44, 210);
+        grad.addColorStop(0, '#FFF1F2');
+        grad.addColorStop(0.5, '#FFFBEB');
+        grad.addColorStop(1, '#E0F2FE');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(44, 44, W - 88, 175, 26);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 38px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+        ctx.fillText('🕊️ 우리 반 마음 평화 인증서', W / 2, 108);
+
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
+        ctx.fillText(meta.badgeText, W / 2, 152);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '16px "Noto Sans KR", sans-serif';
+        ctx.fillText(state.savedTimestamp, W / 2, 188);
+
+        // 1단계 감정 박스
+        ctx.textAlign = 'left';
+        let curY = 246;
+        ctx.fillStyle = '#1E293B';
+        ctx.font = 'bold 22px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+        ctx.fillText('💛 1단계 · 우리가 확인한 서로의 감정', 54, curY);
+        curY += 18;
+
+        const drawBox = (x, y, w, h, bg, border, title, lines) => {
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = 'bold 20px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+          ctx.fillText(title, x + 20, y + 36);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 16px "Noto Sans KR", sans-serif';
+          lines.forEach((ln, idx) => {
+            ctx.fillText(ln.slice(0, 34), x + 20, y + 68 + idx * 26);
+          });
+        };
+
+        const halfW = (W - 124) / 2;
+        drawBox(50, curY, halfW, 145, '#FFF1F2', '#FECDD3', `${f1Av.icon} ${f1Name} (온도 ${state.f1.temp}단계)`, [
+          state.f1.emotions.join(', '),
+          state.f1.reason ? `“${state.f1.reason}”` : ''
+        ].filter(Boolean));
+
+        drawBox(50 + halfW + 24, curY, halfW, 145, '#E0F2FE', '#BAE6FD', `${f2Av.icon} ${f2Name} (온도 ${state.f2.temp}단계)`, [
+          state.f2.emotions.join(', '),
+          state.f2.reason ? `“${state.f2.reason}”` : ''
+        ].filter(Boolean));
+        curY += 185;
+
+        // 2단계 격려 박스
+        if (sNum >= 2) {
+          ctx.fillStyle = '#1E293B';
+          ctx.font = 'bold 22px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+          ctx.fillText('💌 2단계 · 서로에게 건넨 격려의 말', 54, curY);
+          curY += 18;
+
+          drawBox(50, curY, halfW, 185, '#FFFBEB', '#FDE68A', `${f1Av.icon} ${f1Name} → ${f2Name}`,
+            state.f1.encouragements.slice(0, 3).map(p => `“${p}”`));
+
+          drawBox(50 + halfW + 24, curY, halfW, 185, '#FFFBEB', '#FDE68A', `${f2Av.icon} ${f2Name} → ${f1Name}`,
+            state.f2.encouragements.slice(0, 3).map(p => `“${p}”`));
+          curY += 225;
+        }
+
+        // 3단계 해결 약속 박스
+        if (sNum >= 3) {
+          ctx.fillStyle = '#1E293B';
+          ctx.font = 'bold 22px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+          ctx.fillText('🤝 3단계 · 함께 실천하기로 약속한 해결 방법', 54, curY);
+          curY += 18;
+
+          drawBox(50, curY, W - 100, 175, '#ECFDF5', '#A7F3D0', '🌈 우리의 해결 약속',
+            state.solutions.slice(0, 4).map(s => `✔ ${s}`));
+          curY += 210;
+        }
+
+        // 하단 워터마크
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 18px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+        ctx.fillText(`${f1Av.icon} ${f1Name}   🕊️   ${f2Av.icon} ${f2Name}`, W / 2, H - 82);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '14px "Noto Sans KR", sans-serif';
+        ctx.fillText('흥부쌤의 마음 평화소 (감·격·해 대화 도우미)', W / 2, H - 48);
+
+        const link = document.createElement('a');
+        link.download = `마음평화인증서_${f1Name}_${f2Name}_${sNum}단계.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('🖼️ 마음 평화 인증서 이미지가 저장되었어요!', 'sky');
+      } catch (e) {
+        showToast('이미지 저장 중 오류가 발생했어요.', 'rose');
+      }
+    }
+
+    /* =========================================================================
+       10. 🫧 10초 풍선 호흡 모달 제어
+       ========================================================================= */
+    function openBreathingModal() {
+      const m = document.getElementById('breathing-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      SoundFX.click();
+    }
+
+    function closeBreathingModal() {
+      stopBalloonBreathing();
+      const m = document.getElementById('breathing-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleBalloonBreathing() {
+      if (state.breathing.running) {
+        stopBalloonBreathing();
+        return;
+      }
+      state.breathing.running = true;
+      state.breathing.seconds = 10;
+
+      const orb = document.getElementById('balloon-visual');
+      const secEl = document.getElementById('balloon-timer-text');
+      const guideEl = document.getElementById('balloon-guide-msg');
+      const btnEl = document.getElementById('balloon-start-btn');
+
+      if (btnEl) btnEl.textContent = '⏸️ 호흡 멈추기';
+      if (orb) orb.style.transform = 'scale(1.32)';
+      if (secEl) secEl.textContent = '10초';
+      if (guideEl) guideEl.textContent = '코로 깊게 숨을 들이마셔요... 🌬️ (5초)';
+      SoundFX.breatheIn();
+
+      state.breathing.timerId = setInterval(() => {
+        state.breathing.seconds--;
+        const left = state.breathing.seconds;
+        if (secEl) secEl.textContent = `${Math.max(0, left)}초`;
+
+        if (left === 5) {
+          if (orb) orb.style.transform = 'scale(0.88)';
+          if (guideEl) guideEl.textContent = '입으로 천천히 후~ 내쉬어요... 🍃 (5초)';
+          SoundFX.breatheOut();
+        }
+
+        if (left <= 0) {
+          stopBalloonBreathing();
+          if (guideEl) guideEl.textContent = '마음이 한결 차분해졌어요! 이제 대화를 이어가 볼까요? ✨';
+          SoundFX.pop();
+        }
+      }, 1000);
+    }
+
+    function stopBalloonBreathing() {
+      state.breathing.running = false;
+      if (state.breathing.timerId) {
+        clearInterval(state.breathing.timerId);
+        state.breathing.timerId = null;
+      }
+      const orb = document.getElementById('balloon-visual');
+      const secEl = document.getElementById('balloon-timer-text');
+      const btnEl = document.getElementById('balloon-start-btn');
+      if (orb) orb.style.transform = 'scale(1)';
+      if (secEl) secEl.textContent = '10초';
+      if (btnEl) btnEl.textContent = '🫧 호흡 시작하기';
+    }
+
+    /* =========================================================================
+       11. 📋 선생님 기록장 모달 제어
+       ========================================================================= */
+    function openTeacherLogModal() {
+      SoundFX.click();
+      renderTeacherLogs();
+      const m = document.getElementById('teacher-log-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeTeacherLogModal() {
+      const m = document.getElementById('teacher-log-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setLogStageFilter(filterId) {
+      state.logFilterStage = filterId;
+      SoundFX.click();
+      renderTeacherLogs();
+    }
+
+    function renderTeacherLogs() {
+      ['ALL', '1', '2', '3'].forEach(id => {
+        const btn = document.getElementById(`log-filter-btn-${id}`);
+        if (!btn) return;
+        btn.className = `btn-clay px-3 py-1.5 rounded-full font-display text-xs sm:text-sm border transition ${
+          state.logFilterStage === id
+            ? 'bg-slate-800 text-amber-300 border-slate-800 shadow'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }`;
+      });
+
+      const container = document.getElementById('teacher-logs-container');
+      const keyword = (document.getElementById('log-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = teacherLogs.filter(log => {
+        if (state.logFilterStage !== 'ALL' && String(log.completedStage) !== state.logFilterStage) {
+          return false;
+        }
+        if (!keyword) return true;
+        const text = `${log.f1.name} ${log.f2.name} ${log.f1.emotions.join(' ')} ${log.f2.emotions.join(' ')} ${log.solutions.join(' ')}`.toLowerCase();
+        return text.includes(keyword);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center border-2 border-dashed border-amber-200 space-y-2">
+            <div class="text-4xl">🕊️</div>
+            <div class="font-display text-xl text-slate-600">해당하는 마음 평화 기록이 없습니다</div>
+            <p class="text-xs sm:text-sm text-slate-400">1단계, 2단계 또는 3단계에서 마무리 버튼을 누르면 이곳에 자동 기록됩니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => {
+        const av1 = getAvatar(log.f1.avatar);
+        const av2 = getAvatar(log.f2.avatar);
+        const badgeCls =
+          log.completedStage === 1 ? 'bg-emerald-100 text-emerald-800' :
+          log.completedStage === 2 ? 'bg-amber-100 text-amber-800' :
+          'bg-sky-100 text-sky-800';
+        const badgeLabel =
+          log.completedStage === 1 ? '🌿 1단계(감정) 마무리' :
+          log.completedStage === 2 ? '💛 2단계(격려) 마무리' :
+          '🏆 3단계(해결) 완료';
+
+        return `
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-100 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display text-lg text-slate-800">${av1.icon} ${log.f1.name} 🤝 ${av2.icon} ${log.f2.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-display text-xs ${badgeCls}">${badgeLabel}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">${log.timestamp}</span>
+                <button type="button" onclick="deleteTeacherLog('${log.id}')" class="w-7 h-7 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 font-bold text-xs">✕</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl bg-[#FFF1F2]/70">
+                <span class="font-bold text-rose-800">${log.f1.name}:</span> ${log.f1.emotions.join(', ')}
+                ${log.f1.encouragements.length ? `<div class="text-xs text-slate-600 mt-1">💌 “${log.f1.encouragements[0]}”</div>` : ''}
+              </div>
+              <div class="p-3 rounded-2xl bg-[#E0F2FE]/70">
+                <span class="font-bold text-sky-800">${log.f2.name}:</span> ${log.f2.emotions.join(', ')}
+                ${log.f2.encouragements.length ? `<div class="text-xs text-slate-600 mt-1">💌 “${log.f2.encouragements[0]}”</div>` : ''}
+              </div>
+            </div>
+
+            ${log.solutions.length ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${log.solutions.map(s => `<span class="px-3 py-1 rounded-full bg-[#ECFDF5] text-emerald-800 font-bold text-xs">✔ ${s}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteTeacherLog(id) {
+      teacherLogs = teacherLogs.filter(l => l.id !== id);
+      saveTeacherLogs();
+      SoundFX.click();
+      renderTeacherLogs();
+    }
+
+    function requestClearTeacherLogs() {
+      if (!teacherLogs.length) return;
+      openConfirm('기록장 전체 비우기', '선생님 기록장에 저장된 모든 마음 평화 기록을 삭제할까요?', () => {
+        teacherLogs = [];
+        saveTeacherLogs();
+        renderTeacherLogs();
+        showToast('선생님 기록장을 비웠어요.', 'amber');
+      });
+    }
+
+    /* =========================================================================
+       12. 앱 초기화
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTeacherLogs();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
